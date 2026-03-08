@@ -43,17 +43,17 @@ BAUDRATE = 9600
 CAMERA_INDEX = 0
 CAM_W, CAM_H = 1920, 1080
 
-BASE_ROOT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/IK_only_result_multi"
+BASE_ROOT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/IK_only_result_0307"
 
 # ------------------------
 # 実験パラメータ
 # ------------------------
-K_GAIN = 1.0
+K_GAIN = 0.5
 NUM_LOOP = 10
 RESET_EACH_LOOP = False
 WAIT_TIME = 3.0
 LOOP_WAIT = 5.0
-MAX_MODULE = 5
+MAX_MODULE = 1
 
 # ★ trial回数
 N_TRIALS = 5
@@ -908,11 +908,49 @@ def run_feedback_loop_3d(
             cam_crop = cam_crops[m_idx]
             targ_mask3 = target_masks3[m_idx]
 
+            # ok, cam_mask3, cam_overlay, info = masks3ch_from_segnet(cam_crop, seg3_predictor, assign_mode="xsort")
+            # if not ok:
+            #     print(f"[FB-IK-3D] seg failed cam module {m_idx}, skip.")
+            #     continue
+
+            # cv2.imwrite(os.path.join(fb_dir, f"mod{m_idx}_cam_crop.png"), cam_crop)
+            # cv2.imwrite(os.path.join(fb_dir, f"mod{m_idx}_cam_overlay.png"), cam_overlay)
+            # np.save(os.path.join(fb_dir, f"mod{m_idx}_cam_mask3.npy"), cam_mask3)
+            # np.save(os.path.join(fb_dir, f"mod{m_idx}_targ_mask3.npy"), targ_mask3)
+
+            # v_i = current_voltages[m_idx].astype(np.float32)
+            # Hm, Wm = cam_mask3.shape[1], cam_mask3.shape[2]
+
+            # q_map = np.zeros((3, Hm, Wm), dtype=np.float32)
+            # q_map[0, :, :] = v_i[0] / 5.0
+            # q_map[1, :, :] = v_i[1] / 5.0
+            # q_map[2, :, :] = v_i[2] / 5.0
+
+            # x = np.concatenate([cam_mask3, targ_mask3, q_map], axis=0)  # (9,H,W)
+            # x_t = torch.from_numpy(x).unsqueeze(0).to(device)  # (1,9,H,W)
+
+            # with torch.no_grad():
+            #     y_hat = ik_model(x_t)  # (1,3)
+
+            # v_ik = y_hat[0].detach().cpu().numpy().astype(np.float32)
+
+            # dV = v_ik - v_i
+            # v_next_raw = v_i + K_gain * dV
+            # v_next_clip = np.clip(v_next_raw, 0.0, 5.0)
+
+            # V_next_raw[m_idx] = v_next_raw
+            # V_next_clipped[m_idx] = v_next_clip
+
             ok, cam_mask3, cam_overlay, info = masks3ch_from_segnet(cam_crop, seg3_predictor, assign_mode="xsort")
             if not ok:
                 print(f"[FB-IK-3D] seg failed cam module {m_idx}, skip.")
                 continue
 
+            present_L = bool(info.get("present_left", False))
+            present_C = bool(info.get("present_center", False))
+            present_R = bool(info.get("present_right", False))
+
+            # 保存系はそのまま
             cv2.imwrite(os.path.join(fb_dir, f"mod{m_idx}_cam_crop.png"), cam_crop)
             cv2.imwrite(os.path.join(fb_dir, f"mod{m_idx}_cam_overlay.png"), cam_overlay)
             np.save(os.path.join(fb_dir, f"mod{m_idx}_cam_mask3.npy"), cam_mask3)
@@ -927,16 +965,27 @@ def run_feedback_loop_3d(
             q_map[2, :, :] = v_i[2] / 5.0
 
             x = np.concatenate([cam_mask3, targ_mask3, q_map], axis=0)  # (9,H,W)
-            x_t = torch.from_numpy(x).unsqueeze(0).to(device)  # (1,9,H,W)
+            x_t = torch.from_numpy(x).unsqueeze(0).to(device)
 
             with torch.no_grad():
-                y_hat = ik_model(x_t)  # (1,3)
+                y_hat = ik_model(x_t)
 
             v_ik = y_hat[0].detach().cpu().numpy().astype(np.float32)
 
             dV = v_ik - v_i
             v_next_raw = v_i + K_gain * dV
             v_next_clip = np.clip(v_next_raw, 0.0, 5.0)
+
+            # ★ここが追加：欠損チャンネルだけ最終出力を0Vに固定
+            if not present_L:
+                v_next_raw[0]  = 0.0
+                v_next_clip[0] = 0.0
+            if not present_C:
+                v_next_raw[1]  = 0.0
+                v_next_clip[1] = 0.0
+            if not present_R:
+                v_next_raw[2]  = 0.0
+                v_next_clip[2] = 0.0
 
             V_next_raw[m_idx] = v_next_raw
             V_next_clipped[m_idx] = v_next_clip

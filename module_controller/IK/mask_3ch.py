@@ -57,10 +57,10 @@ def main():
     metadata  = MetadataCatalog.get("Train")
 
     # ===== 入出力パス =====
-    in_dir = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_babbling_data/normal/aug_shift5_rot30"
+    in_dir = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_babbling_data/normal/roi"
     out_dir = os.path.join(
         r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_babbling_data/normal",
-        "roi_aug_shift5_rot30_beammask_3ch_0.6"
+        "roi_beammask_3ch"
     )
     os.makedirs(out_dir, exist_ok=True)
 

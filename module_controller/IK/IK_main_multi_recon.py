@@ -49,12 +49,12 @@ BAUDRATE = 9600
 CAMERA_INDEX = 0
 CAM_W, CAM_H = 1920, 1080
 
-BASE_ROOT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/IK_only_result_multi_recon"
+BASE_ROOT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/IK_only_result_multi_recon_0202"
 
 # ------------------------
 # 実験パラメータ
 # ------------------------
-K_GAIN = 1.0
+K_GAIN = 0.5
 NUM_LOOP = 10
 RESET_EACH_LOOP = False
 WAIT_TIME = 3.0
@@ -63,6 +63,13 @@ MAX_MODULE = 5
 
 # ★ trial回数
 N_TRIALS = 5
+
+# ------------------------
+# 欠損＆再構成の実験スイッチ
+# ------------------------
+FORCE_LEFT_MISSING = False          # 左マスク欠損を強制するなら True
+USE_LEFT_RECONSTRUCTION = True    # 再構成あり条件だけ True にする
+SAFE_ZERO_LEFT_VOLT_IF_NO_RECON = False  # ★今回追加：再構成しない時は左電圧0V固定
 
 # ------------------------
 # 保存パス生成
@@ -968,6 +975,7 @@ def run_feedback_loop_3d(
             np.save(os.path.join(fb_dir, f"mod{m_idx}_cam_mask3.npy"), cam_mask3)
             np.save(os.path.join(fb_dir, f"mod{m_idx}_targ_mask3.npy"), targ_mask3)
 
+            # --- q_map 作成 ---
             v_i = current_voltages[m_idx].astype(np.float32)
             Hm, Wm = cam_mask3.shape[1], cam_mask3.shape[2]
 
@@ -976,12 +984,20 @@ def run_feedback_loop_3d(
             q_map[1, :, :] = v_i[1] / 5.0
             q_map[2, :, :] = v_i[2] / 5.0
 
-            # --- 追加：left欠損→再構成 ---
-            cam_mask3 = reconstruct_left_mask(cam_mask3, q_map, left_completion_net, device)
+            # =========================
+            # (A) 欠損を強制（左マスク）
+            # =========================
+            if FORCE_LEFT_MISSING:
+                cam_mask3 = cam_mask3.copy()
+                cam_mask3[0, :, :] = 0.0
 
-            x = np.concatenate([cam_mask3, targ_mask3, q_map], axis=0)  # (9,H,W)
+            # =========================
+            # (B) 再構成するなら復元
+            # =========================
+            if USE_LEFT_RECONSTRUCTION:
+                cam_mask3 = reconstruct_left_mask(cam_mask3, q_map, left_completion_net, device)
 
-
+            # --- IK 推論 ---
             x = np.concatenate([cam_mask3, targ_mask3, q_map], axis=0)  # (9,H,W)
             x_t = torch.from_numpy(x).unsqueeze(0).to(device)  # (1,9,H,W)
 
@@ -993,6 +1009,13 @@ def run_feedback_loop_3d(
             dV = v_ik - v_i
             v_next_raw = v_i + K_gain * dV
             v_next_clip = np.clip(v_next_raw, 0.0, 5.0)
+
+            # =========================
+            # (C) ★安全処理：再構成しないなら左電圧を必ず0Vにする
+            # =========================
+            if SAFE_ZERO_LEFT_VOLT_IF_NO_RECON and (FORCE_LEFT_MISSING and (not USE_LEFT_RECONSTRUCTION)):
+                v_next_clip[0] = 0.0   # L を 0V 固定
+                v_next_raw[0]  = 0.0   # ログ上も 0 に合わせたいなら
 
             V_next_raw[m_idx] = v_next_raw
             V_next_clipped[m_idx] = v_next_clip

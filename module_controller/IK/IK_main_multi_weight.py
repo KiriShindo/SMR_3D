@@ -43,21 +43,21 @@ BAUDRATE = 9600
 CAMERA_INDEX = 0
 CAM_W, CAM_H = 1920, 1080
 
-BASE_ROOT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/IK_only_result_mult_weight2"
+BASE_ROOT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/IK_only_result_multi_weight"
 
 # ------------------------
 # 実験パラメータ
 # ------------------------
-WEIGHT = 0
-K_GAIN = 1.0
+WEIGHT = 500
+K_GAIN = 0.5
 NUM_LOOP = 10
 RESET_EACH_LOOP = False
 WAIT_TIME = 3.0
 LOOP_WAIT = 5.0
-MAX_MODULE = 5
+MAX_MODULE = 1
 
 # ★ trial回数
-N_TRIALS = 1
+N_TRIALS = 5
 
 # ------------------------
 # 保存パス生成
