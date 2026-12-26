@@ -31,6 +31,8 @@ from IK_randompair_train import IKBeamNet
 # Left mask reconstruction net
 from img_reconstruction import LeftMaskCompletionNet
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 
 
 # =========================================================
@@ -45,7 +47,7 @@ BAUDRATE = 9600
 CAMERA_INDEX = 0
 CAM_W, CAM_H = 1920, 1080
 
-BASE_ROOT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/IK_only_result_multi_affine"
+BASE_ROOT = (_PROJECT_ROOT / "IK_only_result_multi_affine").as_posix()
 
 # ------------------------
 # 実験パラメータ
@@ -101,24 +103,24 @@ os.makedirs(SAVE_ROOT, exist_ok=True)
 print(f"[INFO] Save root: {SAVE_ROOT}")
 
 # ROI設定（USBカメラ側）
-ROI_CONFIG_FULL = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/roi_config_full.json"
+ROI_CONFIG_FULL = (_PROJECT_ROOT / "devision_net/roi_config_full.json").as_posix()
 
 # =========================================================
 #  Detectron2: devnet / seg-net 設定
 # =========================================================
 
 # devnet（モジュール検出）
-DEVNET_TRAIN_JSON   = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/annotations.json"
-DEVNET_TRAIN_IMAGES = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/"
-DEVNET_WEIGHT       = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/prm01/model_final.pth"
+DEVNET_TRAIN_JSON   = (_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset/annotations.json").as_posix()
+DEVNET_TRAIN_IMAGES = ((_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset").as_posix() + "/")
+DEVNET_WEIGHT       = (_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset/prm01/model_final.pth").as_posix()
 
 # seg-net（left/center/right の3クラス）
-SEG3_TRAIN_JSON   = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/annotations.json"
-SEG3_TRAIN_IMAGES = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/"
-SEG3_WEIGHT       = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/prm01/model_final.pth"
+SEG3_TRAIN_JSON   = (_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset/annotations.json").as_posix()
+SEG3_TRAIN_IMAGES = ((_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset").as_posix() + "/")
+SEG3_WEIGHT       = (_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset/prm01/model_final.pth").as_posix()
 
 # IKモデル（学習済み）
-IK_MODEL_PATH = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/ik_beam3ch_shift5_rot30_randompair_model.pth"
+IK_MODEL_PATH = (_PROJECT_ROOT / "module_controller/IK/ik_beam3ch_shift5_rot30_randompair_model.pth").as_posix()
 
 
 # =========================================================
@@ -1111,7 +1113,7 @@ def main():
     # =========================
     # Left mask completion net（必要なときだけ）
     # =========================
-    LEFT_COMPLETION_CKPT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_babbling_data/normal/roi_aug_shift5_rot30_beammask_3ch/training_logs_left_completion/left_completion_epoch200.pth"
+    LEFT_COMPLETION_CKPT = (_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi_aug_shift5_rot30_beammask_3ch/training_logs_left_completion/left_completion_epoch200.pth").as_posix()
     left_completion_net = None
     if os.path.exists(LEFT_COMPLETION_CKPT):
         left_completion_net = load_left_completion_net(LEFT_COMPLETION_CKPT, device)

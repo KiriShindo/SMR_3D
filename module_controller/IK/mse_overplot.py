@@ -9,12 +9,15 @@ mean ± std を同一グラフにオーバープロットする（argparseなし
   step, time_sec, mse_norm_mean, mse_norm_std
 """
 
+from pathlib import Path
 import os
 import csv
 from typing import List, Dict, Optional
 
 import numpy as np
 import matplotlib.pyplot as plt
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 plt.rcParams["font.family"] = "Times New Roman"
 
@@ -28,56 +31,56 @@ plt.rcParams["font.family"] = "Times New Roman"
 
 
 # CSV_PATHS = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     #r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon_false\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon_false_comp\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_recon_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     #r"IK_only_result_multi_recon_false\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_recon_false_comp\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
     
 #     # r"C:\path\to\exp_MAX6\mse_summary.csv",
 # ]
 CSV_PATHS = [
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_0307_noaug\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_0307_noaug\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_0307_noaug\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_0307_noaug\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_0307_noaug\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+    str(_PROJECT_ROOT / "IK_only_result_20260725_twist_5times/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/mse_summary.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_20260725_twist_5times/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT2.0_TRIAL5/mse_summary.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_20260725_twist_5times/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT1.0_TRIAL5/mse_summary.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_20260725_twist_5times/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT0.5_TRIAL5/mse_summary.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_20260725_twist_5times/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT0.2_TRIAL5/mse_summary.csv"),
     
     
     # r"C:\path\to\exp_MAX6\mse_summary.csv",
 ]
 # CSV_PATHS = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_weight\maxmod_5_4-1\WEIGHT0K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_weight\maxmod_5_4-1\WEIGHT500K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_weight\maxmod_5_4-1\WEIGHT0K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_weight\maxmod_5_4-1\WEIGHT500K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
 # ]
 # CSV_PATHS = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     #r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_affine\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5_AFF1_ROT5_TX8_TYm5\mse_summary.csv",
-#     #r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_affine\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5_AFF1_ROTm15_TXm12_TY8\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_affine\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5_AFF1_ROT30_TX15_TYm25\mse_summary.csv",
+#     r"IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     #r"IK_only_result_multi_affine\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5_AFF1_ROT5_TX8_TYm5\mse_summary.csv",
+#     #r"IK_only_result_multi_affine\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5_AFF1_ROTm15_TXm12_TY8\mse_summary.csv",
+#     r"IK_only_result_multi_affine\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5_AFF1_ROT30_TX15_TYm25\mse_summary.csv",
     
 #     # r"C:\path\to\exp_MAX6\mse_summary.csv",
 # ]
 # CSV_PATHS = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_obstacle\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_obstacle\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
 #     # r"C:\path\to\exp_MAX6\mse_summary.csv",
 # ]
 # CSV_PATHS = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_dark0\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_dark1\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_dark2\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_dark0\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_dark1\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_dark2\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
     
 #     # r"C:\path\to\exp_MAX6\mse_summary.csv",
 # ]
 
 # 2) 凡例ラベル（Noneにするとフォルダ名などから自動生成）
 LABELS = [
-    "#Modules=1",
-    "#Modules=2",
-    "#Modules=3",
-    "#Modules=4",
-    "#Modules=5",
+    "0.2 Hz",
+    "0.5 Hz",
+    "1 Hz",
+    "2 Hz",
+    "5 Hz",
     # "MAX=6",
 ]
 # LABELS = [
@@ -112,7 +115,7 @@ LABELS = [
 X_AXIS = "time"   # "step" にすると step 軸
 
 # 4) 出力PNG
-OUT_PNG = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_0307_noaug\overlay_mse_K0.5.png"
+OUT_PNG = str(_PROJECT_ROOT / "IK_only_result_20260725_twist_5times/overlay_mse_K0.5.png")
 
 # 5) 表示設定
 SHIFT_ORIGIN_TO_FIRST = True     # ★ step=1/time=first を 0 にする
@@ -333,8 +336,8 @@ if __name__ == "__main__":
 
 # # 1) 重ねたい mse_summary.csv のパス（順番がそのまま凡例の順）
 # CSV_PATHS = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+#     r"IK_only_result_multi_recon\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
 #     # r"C:\path\to\exp_MAX6\mse_summary.csv",
 # ]
 
@@ -349,7 +352,7 @@ if __name__ == "__main__":
 # X_AXIS = "time"   # "step" にすると step 軸
 
 # # 4) 出力PNG
-# OUT_PNG = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon\overlay_mse_K0.5_mono.png"
+# OUT_PNG = r"IK_only_result_multi_recon\overlay_mse_K0.5_mono.png"
 
 # # 5) 表示設定
 # SHIFT_ORIGIN_TO_FIRST = True     # ★ step=1/time=first を 0 にする

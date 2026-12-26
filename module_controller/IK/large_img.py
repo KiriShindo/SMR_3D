@@ -7,31 +7,31 @@
 
 # # ===== 25枚の画像フルパス =====
 # image_paths = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_5\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_6\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_8\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_9\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_10\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_15\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_25\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_30\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_11\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_16\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_26\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_31\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_12\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_17\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_27\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_32\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_13\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_18\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_28\fb_step_10/roi_overlay_red_orig_blue_cap.png",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_33\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_5\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_6\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_8\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_9\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_10\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_15\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_25\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_30\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_11\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_16\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_26\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_31\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_12\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_17\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_27\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_32\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_13\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_18\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_28\fb_step_10/roi_overlay_red_orig_blue_cap.png",
+#     r"IK_only_result_multi\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_33\fb_step_10/roi_overlay_red_orig_blue_cap.png",
 # ]
 
 # assert len(image_paths) == 25, "画像は25枚ちょうどにしてください"
@@ -132,13 +132,16 @@
 #     draw.text((x, y), label, font=font, fill=(255, 255, 255))
 
 # # ===== 保存 =====
-# out_path = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi\output_5x5_K0.5.png"
+# out_path = r"IK_only_result_multi\output_5x5_K0.5.png"
 # canvas.save(out_path)
 # print(f"saved -> {out_path}")
 
 
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import os
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # =========================
 # USER CONFIG
@@ -154,24 +157,25 @@ line_width = 2  # 1〜3がおすすめ
 
 # --- 画像パス（ROWS*COLS 枚ちょうど） ---
 image_paths = [
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_obstacle\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_obstacle\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_3\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_obstacle\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_4\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_obstacle\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_6\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_obstacle\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_7\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_01_3\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_02_4\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_03_6\fb_step_10\roi_overlay_red_orig_blue_cap.png",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_04_7\fb_step_10\roi_overlay_red_orig_blue_cap.png",
+    str(_PROJECT_ROOT / "IK_only_result_multi_weight/maxmod_5_4-1/WEIGHT500K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_00_1/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_weight/maxmod_5_4-1/WEIGHT500K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_01_2/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_weight/maxmod_5_4-1/WEIGHT500K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_02_3/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_weight/maxmod_5_4-1/WEIGHT500K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_03_4/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_weight/maxmod_5_4-1/WEIGHT500K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_04_5/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_0202/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_00_1/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_0202/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_01_3/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_0202/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_02_4/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_0202/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_03_6/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_0202/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_04_7/fb_step_10/roi_overlay_red_orig_blue_cap.png"),
+    
 ]
 
 # --- 出力先 ---
-out_path = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_0202\obstacle.png"
+out_path = str(_PROJECT_ROOT / "weight.png")
 
 # --- ラベル（任意）---
 col_labels = ["Twisted", "Front", "Right", "Left", "Back"]
-row_labels = ["obstacle", "normal"]
+row_labels = ["Weight", "Normal"]
 
 # --- サイズ統一モード ---
 RESIZE_MODE = "first"  # "first" or "fixed"

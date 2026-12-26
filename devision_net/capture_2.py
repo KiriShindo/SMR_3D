@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+from pathlib import Path
 import os
 import time
 import csv
@@ -9,6 +10,8 @@ import av
 import threading
 import queue
 from serial import Serial
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PATTERN_DICTS = [
     # ねじれ
     {
@@ -315,5 +318,5 @@ if __name__ == '__main__':
     # 2モジュール用
     run_capture(
         num_modules=2,
-        out_dir=r'C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\devision_net\devnet_data_0307\2module_dataset_max_DAC'
+        out_dir=str(_PROJECT_ROOT / "devision_net/devnet_data_0307/2module_dataset_max_DAC")
     )

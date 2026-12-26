@@ -11,31 +11,29 @@ import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader, random_split
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 # ==========================================================
 # パス設定（★3chマスク版に合わせて適宜直して）
 # ==========================================================
 
 # 3chビームマスク (*.npy: ch0=Left, ch1=Center, ch2=Right) が入っているディレクトリ
 BEAMMASK_DIR = Path(
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D"
-    r"\module_controller\IK\1module_babbling_data\normal\roi_aug_shift5_rot30_beammask_3ch"
+    str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi_aug_shift5_rot30_beammask_3ch")
 )
 
 # バブリング拡張時に出力した signals_aug.csv
 # ヘッダー: filename, orig_index, L1_V, C1_V, R1_V, ...
 CSV_AUG_PATH = Path(
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D"
-    r"\module_controller\IK\1module_babbling_data\normal\aug_shift5_rot30\signals_aug.csv"
+    str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/aug_shift5_rot30/signals_aug.csv")
 )
 
 # モデル保存先・ログ保存先
 MODEL_SAVE_PATH = Path(
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D"
-    r"\module_controller\IK\ik_beam3ch_shift5_rot30_randompair_model.pth"
+    str(_PROJECT_ROOT / "module_controller/IK/ik_beam3ch_shift5_rot30_randompair_model.pth")
 )
 LOG_DIR = Path(
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D"
-    r"\module_controller\IK\training_logs_beam3ch_shift5_rot30_randompair"
+    str(_PROJECT_ROOT / "module_controller/IK/training_logs_beam3ch_shift5_rot30_randompair")
 )
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 

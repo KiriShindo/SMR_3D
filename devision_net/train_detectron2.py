@@ -44,9 +44,9 @@
 
 # def main():
 #     # ——— ユーザ設定 ———
-#     train_json = "C:/Users/akami/HangngChainRobot/segmentaion_dataset/dataset01/annotations.json"
-#     train_images = "C:/Users/akami/HangngChainRobot/segmentaion_dataset/dataset01/"
-#     output_dir = "C:/Users/akami/HangngChainRobot/segmentaion_dataset/dataset01/prm01"  # ← 保存先フォルダ
+#     train_json = "~/HangngChainRobot/segmentaion_dataset/dataset01/annotations.json"
+#     train_images = "~/HangngChainRobot/segmentaion_dataset/dataset01/"
+#     output_dir = "~/HangngChainRobot/segmentaion_dataset/dataset01/prm01"  # ← 保存先フォルダ
 #     save_every_n_iter = 100    # 10イテレーションごとに保存
 #     num_epochs = 1000          # 100エポック回す
 #     # ——————————————————
@@ -111,6 +111,7 @@
 #!/usr/bin/env python3
 # train_maskrcnn_with_loss_curve.py
 
+from pathlib import Path
 import os
 import math
 import torch
@@ -131,6 +132,8 @@ from detectron2.config import get_cfg
 from detectron2.data.datasets import register_coco_instances
 from detectron2.data import DatasetCatalog
 from detectron2.engine import DefaultTrainer, HookBase
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 class ProgressBarHook(HookBase):
     """TQDM で train の進捗バーを表示"""
@@ -186,9 +189,9 @@ class SaveLossCurveHook(HookBase):
 
 def main():
     # —— ユーザ設定 —— 
-    train_json        = "C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/annotations.json"
-    train_images      = "C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/"
-    output_dir        = "C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/prm01"
+    train_images      = ((_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset_1to3").as_posix() + "/")
+    train_json        = os.path.join(train_images, "annotations.json")
+    output_dir        = os.path.join(train_images, "prm01_train_detectron2")
     save_every_n_iter = 100      # 100 iter ごと
     max_iter          = 3001    # 合計 iter
     # ————————————
@@ -377,11 +380,11 @@ if __name__ == "__main__":
 
 # def main():
 #     # —— ユーザ設定 ——
-#     train_json        = "C:/Users/akami/HangngChainRobot/segmentaion_dataset/dataset_train/annotations.json"
-#     train_images      = "C:/Users/akami/HangngChainRobot/segmentaion_dataset/dataset_train/"
-#     eval_json         = "C:/Users/akami/HangngChainRobot/segmentaion_dataset/dataset_eval/annotations.json"
-#     eval_images       = "C:/Users/akami/HangngChainRobot/segmentaion_dataset/dataset_eval/"
-#     output_dir        = "C:/Users/akami/HangngChainRobot/segmentaion_dataset/train_result/prm01"
+#     train_json        = "~/HangngChainRobot/segmentaion_dataset/dataset_train/annotations.json"
+#     train_images      = "~/HangngChainRobot/segmentaion_dataset/dataset_train/"
+#     eval_json         = "~/HangngChainRobot/segmentaion_dataset/dataset_eval/annotations.json"
+#     eval_images       = "~/HangngChainRobot/segmentaion_dataset/dataset_eval/"
+#     output_dir        = "~/HangngChainRobot/segmentaion_dataset/train_result/prm01"
 #     save_every_n_iter = 100      # 評価・保存の間隔
 #     max_iter          = 1001     # 合計イテレーション
 #     # ————————————

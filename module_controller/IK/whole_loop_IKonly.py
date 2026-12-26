@@ -31,6 +31,8 @@ from serial import Serial
 #   あなたが貼ってくれたクラス名は IKBeamNet なのでそれを使う
 from IK_randompair_train import IKBeamNet
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 
 # =========================================================
 #  ユーザ設定
@@ -45,7 +47,7 @@ BAUDRATE = 9600
 CAMERA_INDEX = 0
 CAM_W, CAM_H = 1920, 1080
 
-BASE_ROOT = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/IK_only_result"
+BASE_ROOT = (_PROJECT_ROOT / "IK_only_result").as_posix()
 
 # ------------------------
 # 実験パラメータ
@@ -77,7 +79,7 @@ print(f"[INFO] Save root: {SAVE_ROOT}")
 
 
 # ROI設定（USBカメラ側）
-ROI_CONFIG_FULL = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/roi_config_full.json"
+ROI_CONFIG_FULL = (_PROJECT_ROOT / "devision_net/roi_config_full.json").as_posix()
 
 
 # =========================================================
@@ -85,18 +87,18 @@ ROI_CONFIG_FULL = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_202
 # =========================================================
 
 # devnet（モジュール検出）
-DEVNET_TRAIN_JSON   = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/annotations.json"
-DEVNET_TRAIN_IMAGES = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/"
-DEVNET_WEIGHT       = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/prm01/model_final.pth"
+DEVNET_TRAIN_JSON   = (_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset/annotations.json").as_posix()
+DEVNET_TRAIN_IMAGES = ((_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset").as_posix() + "/")
+DEVNET_WEIGHT       = (_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset/prm01/model_final.pth").as_posix()
 
 # seg-net（left/center/right の3クラス）
 # ★あなたの3D segデータ/weightに置き換えてください
-SEG3_TRAIN_JSON   = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/annotations.json"
-SEG3_TRAIN_IMAGES = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/"
-SEG3_WEIGHT       = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/prm01/model_final.pth"
+SEG3_TRAIN_JSON   = (_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset/annotations.json").as_posix()
+SEG3_TRAIN_IMAGES = ((_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset").as_posix() + "/")
+SEG3_WEIGHT       = (_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset/prm01/model_final.pth").as_posix()
 
 # IKモデル（学習済み）
-IK_MODEL_PATH = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/ik_beam3ch_shift5_rot30_randompair_model.pth"
+IK_MODEL_PATH = (_PROJECT_ROOT / "module_controller/IK/ik_beam3ch_shift5_rot30_randompair_model.pth").as_posix()
 
 
 # =========================================================

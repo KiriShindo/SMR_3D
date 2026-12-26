@@ -18,8 +18,11 @@ grouped_bar_chart.py
 3. このコードを実行
 """
 
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # =========================================================
 # ★ ここだけ編集 - 数値を入力してください
@@ -41,7 +44,7 @@ LABEL_NO_AUG = "w/o Augmentation"
 LABEL_WITH_AUG = "w/ Augmentation"
 
 # 出力PNG
-OUT_PNG = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_0307_noaug\final_mse_comp.png"
+OUT_PNG = str(_PROJECT_ROOT / "IK_only_result_0307_noaug/final_mse_comp.png")
 
 # =========================================================
 # ★ 以下は編集不要 - 自動実行されます

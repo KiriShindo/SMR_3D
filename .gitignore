@@ -1,0 +1,41 @@
+# Public checkout: allow new source and configuration files in the project
+# directories below. Review this list before adding a new directory or format.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/*.py
+!/environment.yml
+!/Arduino/
+!/Arduino/UI/
+!/Arduino/UI/*.ino
+!/devision_net/
+!/devision_net/*.py
+!/devision_net/roi_config_full.json
+!/module_controller/
+!/module_controller/IK/
+!/module_controller/IK/*.py
+
+# Keep the private package, exports, machine settings and credentials local.
+paper_review*/
+paper_review.*
+*.zip
+*.pth
+*.pt
+*.onnx
+*.pem
+*.key
+.env*
+.venv/
+.conda/
+.vscode/
+__pycache__/
+*.local.py
+*secret*.py
+*credential*.py
+*token*.py
+*password*.py
+
+# Empty development placeholders on the lab PC.
+/devision_net/test.py
+/module_controller/IK/IK_main_multi_recon_real.py

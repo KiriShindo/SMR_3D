@@ -36,15 +36,15 @@
 # # =========================================================
 
 # ROOT_FOLDERS = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT0K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT100K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT200K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT300K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT400K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT500K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
+#     r"IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT0K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
+#     r"IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT100K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
+#     r"IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT200K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
+#     r"IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT300K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
+#     r"IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT400K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
+#     r"IK_only_result_multi_weight\maxmod_5_all2.0\WEIGHT500K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
 # ]
 
-# SIGNALS_CSV = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\devision_net\devnet_data_new\5module_dataset_max_DAC_weight\signals.csv"
+# SIGNALS_CSV = r"devision_net\devnet_data_new\5module_dataset_max_DAC_weight\signals.csv"
 
 # NUM_MODULES = 5
 # NUM_FB_STEPS = 10  # fb_step_01..10
@@ -294,17 +294,19 @@ from typing import List, Optional
 import numpy as np
 import matplotlib.pyplot as plt
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 
 # =========================================================
 # ここだけ編集すればOK
 # =========================================================
 
 ROOT_FOLDERS = [
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_mult_weight2\maxmod_5\WEIGHT0K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_mult_weight2\maxmod_5\WEIGHT1000K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5",
+    str(_PROJECT_ROOT / "IK_only_result_mult_weight2/maxmod_5/WEIGHT0K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5"),
+    str(_PROJECT_ROOT / "IK_only_result_mult_weight2/maxmod_5/WEIGHT1000K1.0_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5"),
 ]
 
-SIGNALS_CSV = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\devision_net\devnet_data_new\5module_dataset_max_DAC_weight2\signals.csv"
+SIGNALS_CSV = str(_PROJECT_ROOT / "devision_net/devnet_data_new/5module_dataset_max_DAC_weight2/signals.csv")
 
 NUM_MODULES = 5
 TXT_NAME = "ik_pred_voltages_clipped.txt"

@@ -1,13 +1,16 @@
+from pathlib import Path
 import os
 import csv
 import cv2
 import numpy as np
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 # ===== パス設定 =====
-IN_DIR   = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\1module_babbling_data\normal\roi"
+IN_DIR   = str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi")
 IN_CSV   = os.path.join(IN_DIR, "signals.csv")
 
-OUT_DIR  = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\1module_babbling_data\normal\aug_shift5_rot30"
+OUT_DIR  = str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/aug_shift5_rot30")
 OUT_CSV  = os.path.join(OUT_DIR, "signals_aug.csv")
 
 VALID_EXT = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}

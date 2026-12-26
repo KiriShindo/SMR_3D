@@ -1,10 +1,12 @@
 import csv
 from pathlib import Path
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 # 元の signals.csv（データ拡張なし）
-INPUT_CSV = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\1module_babbling_data\normal\roi\signals.csv")
+INPUT_CSV = Path(str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi/signals.csv"))
 # filename列追加後の出力CSV
-OUTPUT_CSV = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\1module_babbling_data\normal\roi\signals_with_filename.csv")
+OUTPUT_CSV = Path(str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi/signals_with_filename.csv"))
 
 with open(INPUT_CSV, "r", newline="") as f_in:
     reader = csv.DictReader(f_in)

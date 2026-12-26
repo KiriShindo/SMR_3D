@@ -3,7 +3,7 @@ from PIL import Image, ImageTk
 from serial import Serial
 
 # --- 設定部分 --- #
-SERIAL_PORT  = 'COM4'
+SERIAL_PORT  = 'COM3'
 BAUDRATE     = 9600
 IMAGE_PATH   = 'UI.jpg'
 MAX_SIZE     = (630*2, 420*2)  # 最大サイズ (width, height)

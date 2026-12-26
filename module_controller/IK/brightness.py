@@ -1,13 +1,16 @@
 # luminance_single_fixedpath.py
 # pip install opencv-python numpy
 
+from pathlib import Path
 import cv2
 import numpy as np
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # ==============================
 # ここだけ変更
 # ==============================
-IMAGE_PATH = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_dark2\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\trial_00_1\fb_step_01\roi_captured_raw.png"
+IMAGE_PATH = str(_PROJECT_ROOT / "IK_only_result_multi_dark2/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/trial_00_1/fb_step_01/roi_captured_raw.png")
 
 
 def rgb_to_luma_bt709(bgr):

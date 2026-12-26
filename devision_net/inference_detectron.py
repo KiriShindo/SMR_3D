@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 import cv2
 import colorsys
@@ -9,6 +10,8 @@ from detectron2.engine import DefaultPredictor
 from detectron2.utils.visualizer import Visualizer
 from detectron2.data.datasets import register_coco_instances
 from detectron2.data import MetadataCatalog
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # ===== 処理モードフラグ =====
 # True  : detectron2 の bbox サイズそのまま切り出し（補完なし）
@@ -136,13 +139,13 @@ def crop_and_save(img, boxes, save_dir, crop_h=70, crop_w=70):
 # ===== メイン処理 =====
 def main():
     # ===== Detectron2設定 =====
-    train_json   = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/annotations.json"
-    train_images = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/"
+    train_json   = (_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset/annotations.json").as_posix()
+    train_images = ((_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset").as_posix() + "/")
     register_coco_instances("Train", {}, train_json, train_images)
 
     cfg = get_cfg()
     cfg.merge_from_file(model_zoo.get_config_file("COCO-InstanceSegmentation/mask_rcnn_R_50_FPN_3x.yaml"))
-    cfg.MODEL.WEIGHTS = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new/all_dataset/prm01/model_final.pth"
+    cfg.MODEL.WEIGHTS = (_PROJECT_ROOT / "devision_net/devnet_data_new/all_dataset/prm01/model_final.pth").as_posix()
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = 1
     cfg.MODEL.DEVICE = "cuda"
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.8
@@ -150,7 +153,7 @@ def main():
     predictor = DefaultPredictor(cfg)
 
     # ===== ランダム画像選択 =====
-    base_dir = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/devision_net/devnet_data_new"
+    base_dir = (_PROJECT_ROOT / "devision_net/devnet_data_new").as_posix()
     eval_entries = get_random_eval_images(base_dir, n_folders=6, n_samples=10)
     print("Randomly selected evaluation images:")
     for p, i in eval_entries:

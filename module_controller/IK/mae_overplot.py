@@ -13,11 +13,11 @@
 # # USER SETTINGS
 # # =========================================================
 # CSV_PATHS = [
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
-#     r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
+#     r"IK_only_result_multi_new\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
+#     r"IK_only_result_multi_new\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
+#     r"IK_only_result_multi_new\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
+#     r"IK_only_result_multi_new\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
+#     r"IK_only_result_multi_new\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
 # ]
 
 # LABELS = [
@@ -28,7 +28,7 @@
 #     "#Modules=5",
 # ]
 
-# OUT_PNG = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\voltage_mae_band_rev.png"
+# OUT_PNG = r"IK_only_result_multi_new\voltage_mae_band_rev.png"
 
 # # x軸
 # STEP_INTERVAL_SEC = 5.0
@@ -175,6 +175,7 @@
 
 
 # -*- coding: utf-8 -*-
+from pathlib import Path
 import os
 import re
 import math
@@ -184,16 +185,18 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 
 # =========================================================
 # USER SETTINGS
 # =========================================================
 CSV_PATHS = [
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_2\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_3\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_4\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\voltage_error_summary_by_step.csv",
+    str(_PROJECT_ROOT / "IK_only_result_multi_new/maxmod_1/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/voltage_error_summary_by_step.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_new/maxmod_2/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/voltage_error_summary_by_step.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_new/maxmod_3/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/voltage_error_summary_by_step.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_new/maxmod_4/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/voltage_error_summary_by_step.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_new/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/voltage_error_summary_by_step.csv"),
 ]
 
 LABELS = [
@@ -204,7 +207,7 @@ LABELS = [
     "#Modules=5",
 ]
 
-OUT_PNG = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\voltage_mae_band_rev.png"
+OUT_PNG = str(_PROJECT_ROOT / "IK_only_result_multi_new/voltage_mae_band_rev.png")
 
 STEP_INTERVAL_SEC = 5.0
 X_AXIS = "time"

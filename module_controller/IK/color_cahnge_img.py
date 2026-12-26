@@ -1,5 +1,8 @@
+from pathlib import Path
 import numpy as np
 from PIL import Image
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 def recolor_from_rb(arr_rgb: np.ndarray, gamma=0.8, gain_only=1.2, gain_overlap=1.0) -> np.ndarray:
     """
     加算済みRGBから、R/Bの共通成分を推定して
@@ -47,8 +50,8 @@ def recolor_image(
     Image.fromarray(out_arr, mode="RGB").save(out_img)
     print("saved:", out_img)
 if __name__ == "__main__":
-    in_img  = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_sorted\maxmod_5\K1.0_LOOP10_RESET1_WAIT3.0_LOOPWAIT5.0\selected_33\fb_step_10\roi_overlay_red_orig_blue_cap.png"                 # ← 入力画像
-    out_img = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_sorted\maxmod_5\K1.0_LOOP10_RESET1_WAIT3.0_LOOPWAIT5.0\selected_33\fb_step_10\roi_overlay_red_orig_blue_cap_green.png"  # ← 出力画像
+    in_img  = str(_PROJECT_ROOT / "IK_only_result_sorted/maxmod_5/K1.0_LOOP10_RESET1_WAIT3.0_LOOPWAIT5.0/selected_33/fb_step_10/roi_overlay_red_orig_blue_cap.png")                 # ← 入力画像
+    out_img = str(_PROJECT_ROOT / "IK_only_result_sorted/maxmod_5/K1.0_LOOP10_RESET1_WAIT3.0_LOOPWAIT5.0/selected_33/fb_step_10/roi_overlay_red_orig_blue_cap_green.png")  # ← 出力画像
     recolor_image(
         in_img,
         out_img,

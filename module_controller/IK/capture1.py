@@ -17,6 +17,7 @@ L1, C1, R1 の3chに対して、
 ---------------------------------------------------------
 """
 
+from pathlib import Path
 import os
 import csv
 import time
@@ -26,13 +27,15 @@ import queue
 import threading
 from serial import Serial
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 # ====== 設定パラメータ ======
 SERIAL_PORT = 'COM4'
 BAUDRATE = 9600
 DEVICE_DSHOW = 'video=HD Pro Webcam C920'
 VIDEO_SIZE = '1920x1080'
 
-OUT_DIR = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\1module_babbling_data\normal\raw"
+OUT_DIR = str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/raw")
 
 FRAME_QUEUE_SIZE = 1
 STEP_INTERVAL = 3.0      # 各ステップ後の待機時間 [s]

@@ -11,14 +11,16 @@ import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader, random_split
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 # ==========================================================
 # パス設定
 # ==========================================================
-BEAMMASK_DIR = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\1module_babbling_data\normal\roi_beammask_3ch")
-CSV_PATH     = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\1module_babbling_data\normal\roi\signals_with_filename.csv")
+BEAMMASK_DIR = Path(str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi_beammask_3ch"))
+CSV_PATH     = Path(str(_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi/signals_with_filename.csv"))
 
-MODEL_SAVE_PATH = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\ik_beam3ch_randompair_noaug_model.pth")
-LOG_DIR         = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\IK\training_logs_noaug")
+MODEL_SAVE_PATH = Path(str(_PROJECT_ROOT / "module_controller/IK/ik_beam3ch_randompair_noaug_model.pth"))
+LOG_DIR         = Path(str(_PROJECT_ROOT / "module_controller/IK/training_logs_noaug"))
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 # ==========================================================

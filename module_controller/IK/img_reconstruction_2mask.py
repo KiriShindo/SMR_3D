@@ -40,6 +40,8 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader, random_split
 from tqdm import tqdm
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 
 # =========================
 # Dataset
@@ -517,8 +519,8 @@ def train_center_to_leftright(
 if __name__ == "__main__":
     # ★あなたの環境に合わせてここだけ変える★
 
-    BEAM3CH_DIR = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_babbling_data/normal/roi_aug_shift5_rot30_beammask_3ch"
-    CSV_PATH    = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_babbling_data/normal/aug_shift5_rot30/signals_aug.csv"
+    BEAM3CH_DIR = (_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi_aug_shift5_rot30_beammask_3ch").as_posix()
+    CSV_PATH    = (_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/aug_shift5_rot30/signals_aug.csv").as_posix()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
 

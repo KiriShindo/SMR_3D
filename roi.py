@@ -7,15 +7,18 @@ batch_roi_crop.py
 - 元画像はそのまま、ROI画像を別フォルダに保存
 """
 
+from pathlib import Path
 import os
 import json
 import cv2
 
-# ===== パス設定 =====
-ROI_JSON_PATH = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\devision_net\roi_config_full.json"
+_PROJECT_ROOT = Path(__file__).resolve().parents[0]
 
-IN_DIR  = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\devision_net\devnet_data_new\1module_dataset_max_DAC"
-OUT_DIR = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\devision_net\devnet_data_new\1module_dataset_max_DAC\roi"
+# ===== パス設定 =====
+ROI_JSON_PATH = str(_PROJECT_ROOT / "devision_net/roi_config_full.json")
+
+IN_DIR  = str(_PROJECT_ROOT / "devision_net/devnet_data_20260725")
+OUT_DIR = str(_PROJECT_ROOT / "devision_net/devnet_data_20260725/roi")
 
 # 対象とする拡張子
 VALID_EXT = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}

@@ -9,12 +9,15 @@ mean ± std を同一グラフにオーバープロットする（argparseなし
   step, time_sec, mse_norm_mean, mse_norm_std
 """
 
+from pathlib import Path
 import os
 import csv
 from typing import List, Dict, Optional
 
 import numpy as np
 import matplotlib.pyplot as plt
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 plt.rcParams["font.family"] = "Times New Roman"
 
@@ -30,24 +33,24 @@ LEGEND_MIN_FONTSIZE = 10      # どうしても収まらない時の下限（「
 
 # 1) 重ねたい mse_summary.csv のパス（順番がそのまま凡例の順）
 CSV_PATHS = [
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_0307\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon_2mask_0307\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-    # r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon_false\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
-    r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon_2mask_0307_false\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+    str(_PROJECT_ROOT / "IK_only_result_0307/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/mse_summary.csv"),
+    str(_PROJECT_ROOT / "IK_only_result_multi_recon_0202/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/mse_summary.csv"),
+    # r"IK_only_result_multi_recon_false\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5\mse_summary.csv",
+    str(_PROJECT_ROOT / "IK_only_result_multi_recon_false_comp/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5/mse_summary.csv"),
 ]
 
 # 2) 凡例ラベル（Noneにするとフォルダ名などから自動生成）
 LABELS = [
-    "normal",
-    "reconstructed",
-    "occuluded",
+    "Normal",
+    "Reconstructed",
+    "Mask missing",
 ]
 
 # 3) x軸： "time" or "step"
 X_AXIS = "time"   # "step" にすると step 軸
 
 # 4) 出力PNG
-OUT_PNG = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_recon_2mask_0307\overlay_mse_K0.5_recon.png"
+OUT_PNG = str(_PROJECT_ROOT / "IK_only_result_multi_recon_0202/overlay_mse_K0.5_recon_rev.png")
 
 # 5) 表示設定
 SHIFT_ORIGIN_TO_FIRST = True     # ★ step=1/time=first を 0 にする

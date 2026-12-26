@@ -10,6 +10,7 @@ roi_image_preview.py
 - 画像はエクスプローラから選択
 """
 
+from pathlib import Path
 import os
 import json
 import cv2
@@ -21,8 +22,10 @@ from datetime import datetime
 import tkinter as tk
 from tkinter import filedialog
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[0]
+
 # ===== ユーザ設定 =====
-ROI_JSON_PATH = r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\module_controller\roi_config_1module.json"
+ROI_JSON_PATH = str(_PROJECT_ROOT / "module_controller/roi_config_1module.json")
 RESIZE_W, RESIZE_H = 1920, 1080
 
 # ===== ROIユーティリティ =====

@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 import cv2
 import numpy as np
@@ -7,6 +8,8 @@ from detectron2 import model_zoo
 from detectron2.engine import DefaultPredictor
 from detectron2.data.datasets import register_coco_instances
 from detectron2.data import MetadataCatalog
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # ======= 出力時の色 (BGR) =======
 LEFT_COLOR_BGR   = (0, 0, 255)   # left  : 赤
@@ -29,8 +32,8 @@ def compute_mask_center(mask_bool):
 
 def main():
     # ===== Detectron2設定 =====
-    train_json   = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/annotations.json"
-    train_images = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/"
+    train_json   = (_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset/annotations.json").as_posix()
+    train_images = ((_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset").as_posix() + "/")
 
     try:
         register_coco_instances("Train", {}, train_json, train_images)
@@ -44,7 +47,7 @@ def main():
             "COCO-InstanceSegmentation/mask_rcnn_R_50_FPN_3x.yaml"
         )
     )
-    cfg.MODEL.WEIGHTS = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_jsons_3D_dataset/prm01/model_final.pth"
+    cfg.MODEL.WEIGHTS = (_PROJECT_ROOT / "module_controller/IK/1module_jsons_3D_dataset/prm01/model_final.pth").as_posix()
 
     # クラス数はデータセットに合わせて変更（例: left/center/right の3クラスなら 3）
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = 3
@@ -57,9 +60,9 @@ def main():
     metadata  = MetadataCatalog.get("Train")
 
     # ===== 入出力パス =====
-    in_dir = r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_babbling_data/normal/roi"
+    in_dir = (_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal/roi").as_posix()
     out_dir = os.path.join(
-        r"C:/Users/ishiz/Documents/Akamine_workspace/master_thesis_2025/SMR_control_3D/module_controller/IK/1module_babbling_data/normal",
+        (_PROJECT_ROOT / "module_controller/IK/1module_babbling_data/normal").as_posix(),
         "roi_beammask_3ch"
     )
     os.makedirs(out_dir, exist_ok=True)

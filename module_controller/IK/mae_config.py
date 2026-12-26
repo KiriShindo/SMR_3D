@@ -1,7 +1,9 @@
 import pandas as pd
 from pathlib import Path
 
-COND_DIR = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_1\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5")
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+COND_DIR = Path(str(_PROJECT_ROOT / "IK_only_result_multi_new/maxmod_1/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5"))
 
 old_long = pd.read_csv(COND_DIR / "voltage_error_long.csv")
 new_long = pd.read_csv(COND_DIR / "voltage_error_long_by_step.csv")

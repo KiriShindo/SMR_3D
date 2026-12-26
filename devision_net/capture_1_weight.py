@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+from pathlib import Path
 import os
 import time
 import csv
@@ -9,6 +10,8 @@ import av
 import threading
 import queue
 from serial import Serial
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # Windows のみキーボード検知
 if os.name == 'nt':
@@ -19,7 +22,7 @@ SERIAL_PORT      = 'COM4'
 BAUDRATE         = 9600
 DEVICE_DSHOW     = 'video=HD Pro Webcam C920'
 VIDEO_SIZE       = '1920x1080'
-OUT_DIR          = r'C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\devision_net\devnet_data_new_new\1module_dataset_max_DAC_weight2'
+OUT_DIR          = str(_PROJECT_ROOT / "devision_net/devnet_data_new_new/1module_dataset_max_DAC_weight2")
 FRAME_QUEUE_SIZE = 1
 # ------------------
 

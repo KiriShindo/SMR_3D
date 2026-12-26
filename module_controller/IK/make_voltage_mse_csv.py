@@ -9,7 +9,7 @@
 # # =========================
 # # EDIT HERE: only this path
 # # =========================
-# COND_DIR = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5")
+# COND_DIR = Path(r"IK_only_result_multi_new\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5")
 
 # FB_STEP_DIRNAME = "fb_step_10"
 # PRED_TXT_NAME = "ik_pred_voltages_clipped.txt"
@@ -245,11 +245,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 
 # =========================
 # EDIT HERE: only this path
 # =========================
-COND_DIR = Path(r"C:\Users\ishiz\Documents\Akamine_workspace\master_thesis_2025\SMR_control_3D\IK_only_result_multi_new\maxmod_5\K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5")
+COND_DIR = Path(str(_PROJECT_ROOT / "IK_only_result_multi_new/maxmod_5/K0.5_LOOP10_RESET0_WAIT3.0_LOOPWAIT5.0_TRIAL5"))
 
 # fb_step range you want to evaluate (00 is virtual)
 STEP_MIN = 0
